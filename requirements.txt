@@ -12,3 +12,4 @@ tqdm
 ipython
 ipykernel
 nbconvert
+gdown
