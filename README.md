@@ -54,12 +54,16 @@ If your system uses `python` instead of `python3`, use `python -m pip install -r
 
 Install the packages in the same Python environment selected as the notebook kernel.
 
+Download the entire contents of the data folder: <br>
+[Google Drive](https://drive.google.com/drive/folders/17Q9hTcdJ7qAXMnU3QWd34f0138ELdHID?usp=sharing)  
+Place them in `data/` at the project root alongside `src/`.
+
 Download and set up the evaluation tools: <br>
 ▶ [Run baselines.ipynb](src/baselines.ipynb). 
 
 Model weights download automatically when the model-loading cells first run. An internet connection is needed for these initial downloads.
 
-The raw datasets are included in `data/`, no separate data download is needed. Keep the folder structure unchanged.
+Keep the folder structure unchanged.
 
 ## Running the Project
 
