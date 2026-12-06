@@ -1,22 +1,34 @@
 import argparse
+import subprocess
+import sys
+from pathlib import Path
 
-def main(args):
+parser = argparse.ArgumentParser(description="Run project notebooks.")
+parser.add_argument("--task", nargs="+", required=True)
+args = parser.parse_args()
 
-    if args.task == "data":
-        # Data calls
+src_folder = Path(__file__).resolve().parent
+results_folder = src_folder.parent / "outputs/executed_notebooks"
+results_folder.mkdir(parents=True, exist_ok=True)
 
-    if args.task == "embedding":
-        # embedding calls
+for task in args.task:
+    notebook = src_folder / f"{task}.ipynb"
 
-    if args.task == "1a":
-        # subtask 1a functions/code
+    if not notebook.is_file():
+        parser.error(f"Couldn't find {notebook.name}")
 
-    if args.task == "1b":
-        # subtask 1b functions/code
+    print(f"Running {notebook.name}...", flush=True)
 
-    if args.task == "2":
-        # subtask 2 functions/code
+    subprocess.run(
+        [
+            sys.executable, "-m", "jupyter", "nbconvert",
+            "--execute", "--to", "notebook",
+            "--ExecutePreprocessor.timeout=-1",
+            "--output-dir", str(results_folder),
+            str(notebook),
+        ],
+        cwd=src_folder,
+        check=True,
+    )
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--task",choices=("data","embedding","1a", "1b", "2"), nargs="+",required=True,help="Choose which task(s) to run.",)
+print("Done.")

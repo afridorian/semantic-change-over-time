@@ -4,6 +4,11 @@ scipy
 scikit-learn
 torch
 transformers
+sentence-transformers
 sentencepiece
-tqdm
+protobuf
 matplotlib
+tqdm
+ipython
+ipykernel
+nbconvert
