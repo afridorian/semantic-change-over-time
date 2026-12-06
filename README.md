@@ -59,23 +59,23 @@ Download and set up the evaluation tools: <br>
 
 Model weights download automatically when the model-loading cells first run. An internet connection is needed for these initial downloads.
 
-The raw datasets are included in `data/`, and pre-generated embeddings are included in `outputs/embeddings/`, no separate data download is needed. Keep the folder structure unchanged.
+The raw datasets are included in `data/`, no separate data download is needed. Keep the folder structure unchanged.
 
 ## Running the Project
 
 Open the notebooks in VS Code or Jupyter and run the cells from top to bottom, with `src/` as the working directory so the file paths in the notebooks work.
 
-The `final_results.ipynb` requires cached embeddings, LaBSE scores, and saved settings in `outputs/`.
+The `final_results.ipynb` requires cached embeddings, LaBSE scores, and saved settings in `outputs/`. 
 
-Run only the evaluation pipeline with the included pre-generated embeddings:
-1. `final_results.ipynb`
+Run only the evaluation pipeline with pre-generated embeddings:
+1. ▶ [Run final results](src/final_results.ipynb)
 
 Run the experimental pipeline to generate embeddings and reproduce entire experiment:
-1. `swedish_subtask1.ipynb`
-2. `english_subtask1.ipynb`
-3. `swedish_subtask2.ipynb`
-4. `sense_analysis.ipynb`
-5. `final_results.ipynb`
+1.  ▶  [Run Subtask 1 - Swedish](src/swedish_subtask1.ipynb)
+2.  ▶  [Run Subtask 1 - English](src/english_subtask1.ipynb)
+3.  ▶  [Run Subtask 2](src/swedish_subtask2.ipynb)
+4.  ▶  [Sense Analysis](src/sense_analysis.ipynb)
+5.  ▶  [Run final results](src/final_results.ipynb)
 
 ## Evaluation Tools
 
