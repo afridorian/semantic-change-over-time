@@ -33,12 +33,12 @@ semantic-change-over-time/
 
 All jupyter notebooks are in `src/`.
 
-- `baselines.ipynb`: Data exploration, scoring setup, and baselines.
-- `swedish_subtask1.ipynb`: Swedish sense-clustering experiments.
-- `english_subtask1.ipynb`: Model comparisons on synthetic English data.
-- `swedish_subtask2.ipynb`: Definition matching with LaBSE and multilingual-E5.
+- `baselines.ipynb`: Data exploration, scoring setup, and competition baselines.
+- `swedish_subtask1.ipynb`: Swedish sense-clustering experiments and embedding generation.
+- `english_subtask1.ipynb`: Synthetic English data sense-clustering experiments and embedding generation.
+- `swedish_subtask2.ipynb`: Swedish definition matching experiments with LaBSE and multilingual-E5.
 - `sense_analysis.ipynb`: A closer look at word senses over time.
-- `final_results.ipynb`: Final scores and figures.
+- `final_results.ipynb`: Final selected methods, full corpus evaluation, scores and figures.
 
 Data is stored in `data/`, and generated files are saved in `outputs/`.
 
@@ -54,22 +54,28 @@ If your system uses `python` instead of `python3`, use `python -m pip install -r
 
 Install the packages in the same Python environment selected as the notebook kernel.
 
-The raw datasets are included in `data/`, no separate data download is needed. Keep the folder structure unchanged.
+Download and set up the evaluation tools: <br>
+▶ [Run baselines.ipynb](src/baselines.ipynb). 
+
+Model weights download automatically when the model-loading cells first run. An internet connection is needed for these initial downloads.
+
+The raw datasets are included in `data/`, and pre-generated embeddings are included in `outputs/embeddings/`, no separate data download is needed. Keep the folder structure unchanged.
 
 ## Running the Project
 
-Open the notebooks in VS Code or Jupyter and run the cells from top to bottom, with `src/` as the working directory so the file paths int he notebooks work.
+Open the notebooks in VS Code or Jupyter and run the cells from top to bottom, with `src/` as the working directory so the file paths in the notebooks work.
 
-Start with `baselines.ipynb` to download and set up the evaluation tools. Model weights download automatically when the model-loading cells first run. An internet connection is needed for these initial downloads.
+The `final_results.ipynb` requires cached embeddings, LaBSE scores, and saved settings in `outputs/`.
 
-Run the notebooks in this order:
+Run only the evaluation pipeline with the included pre-generated embeddings:
+1. `final_results.ipynb`
 
-1. `baselines.ipynb`
-2. `swedish_subtask1.ipynb`
-3. `english_subtask1.ipynb`
-4. `swedish_subtask2.ipynb`
-5. `sense_analysis.ipynb`
-6. `final_results.ipynb`
+Run the experimental pipeline to generate embeddings and reproduce entire experiment:
+1. `swedish_subtask1.ipynb`
+2. `english_subtask1.ipynb`
+3. `swedish_subtask2.ipynb`
+4. `sense_analysis.ipynb`
+5. `final_results.ipynb`
 
 ## Evaluation Tools
 
